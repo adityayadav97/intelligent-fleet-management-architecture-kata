@@ -1,0 +1,38 @@
+<svg font-family="Arial, Helvetica, sans-serif" fill="#183d40" xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">Fleet architecture: telemetry, operator commands and advisory intelligence</title>
+  <desc id="desc">Proposed Azure design. Vehicles send telemetry through IoT Hub, Event Hubs and Stream Analytics. An alert handler writes a durable case and queues notifications. The operations portal sends transactional commands through the API edge to .NET APIs and Azure SQL. Telemetry also feeds operational projections and Data Lake history. Models use history to produce advice for people to review.</desc>
+  <defs>
+    <marker id="stream-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#147260"/></marker>
+    <marker id="command-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#875024"/></marker>
+  </defs>
+  <rect width="1200" height="620" rx="16" fill="#f5f4e9"/>
+  <path d="M34 38h46" stroke="#268a72" stroke-width="5"/>
+  <text x="95" y="43" font-size="15" font-weight="bold" letter-spacing="1.4">FLEET ARCHITECTURE LAB</text>
+  <text x="1164" y="43" text-anchor="end" font-size="15">Proposed Azure design</text>
+  <text x="34" y="99" font-size="43" font-weight="bold" letter-spacing="-1.5">How a vehicle signal reaches operations</text>
+  <path d="M34 122H1166" stroke="#a0b6aa"/>
+
+  <text x="34" y="155" font-size="15" font-weight="bold" letter-spacing="1.4">TELEMETRY</text>
+  <text x="162" y="155" font-size="16">At-least-once delivery with duplicate-safe case creation</text>
+  <g fill="#fffdf7" stroke="#bcc9bd" stroke-width="1.4"><rect x="34" y="174" width="184" height="80" rx="8"/><rect x="246" y="174" width="170" height="80" rx="8"/><rect x="444" y="174" width="189" height="80" rx="8"/><rect x="661" y="174" width="226" height="80" rx="8"/><rect x="915" y="174" width="251" height="80" rx="8"/></g>
+  <g font-size="21" font-weight="bold"><text x="48" y="207">Vehicle edge</text><text x="260" y="207">IoT Hub</text><text x="458" y="207">Event Hubs</text><text x="675" y="207">Stream Analytics</text><text x="929" y="207">Alert service</text></g>
+  <g font-size="16" fill="#3c5859"><text x="48" y="234">Buffer and replay</text><text x="260" y="234">Device identity</text><text x="458" y="234">Vehicle partition</text><text x="675" y="234">Validate and run rules</text><text x="929" y="234">One case per rule window</text></g>
+  <g fill="none" stroke="#147260" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#stream-tip)"><path d="M219 212h24"/><path d="M417 212h24"/><path d="M634 212h24"/><path d="M888 212h24"/><path d="M729 255v27H538v18"/><path d="M802 255v45"/><path d="M1042 255v45"/></g>
+
+  <rect x="34" y="304" width="362" height="80" fill="#e4eade" rx="8"/>
+  <text x="49" y="332" font-size="15" font-weight="bold" letter-spacing="1.4">ADVISORY INTELLIGENCE</text>
+  <text x="49" y="358" font-size="16">History feeds ML; a person reviews actions.</text>
+  <g fill="#fffdf7" stroke="#bcc9bd" stroke-width="1.4"><rect x="422" y="304" width="228" height="80" rx="8"/><rect x="665" y="304" width="222" height="80" rx="8"/><rect x="915" y="304" width="251" height="80" rx="8"/></g>
+  <g font-size="21" font-weight="bold"><text x="436" y="337">Operational views</text><text x="679" y="337">Data Lake Gen2</text><text x="929" y="337">Delivery</text></g>
+  <g font-size="16" fill="#3c5859"><text x="436" y="364">Data Explorer / Cosmos DB</text><text x="679" y="364">Raw and curated history</text><text x="929" y="364">Service Bus retry · SignalR push</text></g>
+  <path d="M34 414H1166" stroke="#a0b6aa"/>
+  <text x="34" y="446" font-size="15" font-weight="bold" letter-spacing="1.4">OPERATOR COMMANDS</text>
+  <text x="252" y="446" font-size="16">Assignment and trip changes have a transactional owner</text>
+  <g fill="#fffdf7" stroke="#bcc9bd" stroke-width="1.4"><rect x="34" y="464" width="218" height="78" rx="8"/><rect x="286" y="464" width="254" height="78" rx="8"/><rect x="574" y="464" width="261" height="78" rx="8"/><rect x="869" y="464" width="297" height="78" rx="8"/></g>
+  <g font-size="21" font-weight="bold"><text x="48" y="497">Operations portal</text><text x="300" y="497">Web and API edge</text><text x="588" y="497">.NET APIs on AKS</text><text x="883" y="497">Azure SQL Database</text></g>
+  <g font-size="16" fill="#3c5859"><text x="48" y="522">React client</text><text x="300" y="522">Front Door · WAF · APIM</text><text x="588" y="522">Vehicle, assignment and trip</text><text x="883" y="522">Owned schemas and outbox</text></g>
+  <g fill="none" stroke="#875024" stroke-width="2.5" marker-end="url(#command-tip)"><path d="M253 501h30"/><path d="M541 501h30"/><path d="M836 501h30"/></g>
+  <path d="M34 583h38" fill="none" stroke="#147260" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#stream-tip)"/><text x="83" y="588" font-size="16">Asynchronous event</text>
+  <path d="M266 583h38" fill="none" stroke="#875024" stroke-width="2.5" marker-end="url(#command-tip)"/><text x="315" y="588" font-size="16">Synchronous call</text>
+  <text x="1166" y="588" text-anchor="end" font-size="16">Logical view · selected paths</text>
+</svg>
