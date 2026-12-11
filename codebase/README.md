@@ -1,7 +1,9 @@
 # Fleet Architecture Lab source
 
+**[Open the live Fleet Management demo →](https://adityayadav97.github.io/intelligent-fleet-management-architecture-kata/)**
+
 Edit `app.js` for the scenario, architecture graph and browser interactions. Use `styles.css` for the themes and layout. The HTML contains the page shell and accessible controls.
 
-From the project root, run `python3 inline.py` to generate the single-file demo. Open `index.html` directly or serve the root using `python3 -m http.server 8765 --bind 127.0.0.1`. Open `http://127.0.0.1:8765/?selftest=1` to run the browser assertions. To develop against the split files, open `http://127.0.0.1:8765/codebase/` on the same server.
+From the project root, run `python3 inline.py` to regenerate the standalone `index.html` after editing the source. Append `?selftest=1` to the demo URL to run the browser assertions.
 
 The telemetry, identities, incident timestamps, model output and failover stages are deterministic examples. The Azure components describe a proposed architecture.

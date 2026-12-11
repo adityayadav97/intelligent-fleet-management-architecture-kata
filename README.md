@@ -1,10 +1,10 @@
 # Intelligent Fleet Management
 
+## [Open the live Fleet Management demo →](https://adityayadav97.github.io/intelligent-fleet-management-architecture-kata/)
+
 A refrigerated truck loses its connection just as its cargo warms up. When coverage returns, the truck sends some readings twice. Should dispatch open one inspection case or two?
 
 This interactive architecture kata follows a temperature reading from the vehicle to the fleet manager. Step through the incident, interrupt a dependency, and see which parts of the proposed Azure design keep working. The portfolio edition runs entirely in the browser with deterministic sample data.
-
-**[Open the live demo](https://adityayadav97.github.io/intelligent-fleet-management-architecture-kata/) · [Explore the architecture](https://adityayadav97.github.io/intelligent-fleet-management-architecture-kata/#architecture) · [Run the browser checks](https://adityayadav97.github.io/intelligent-fleet-management-architecture-kata/?selftest=1)**
 
 ![Animated incident walkthrough showing how a buffered temperature reading becomes one inspection case](media/incident-preview.gif)
 
@@ -52,16 +52,7 @@ This sizes the payload before indexes, replication and protocol overhead. The as
 - **Migration.** Follow one depot from shadow processing to read-side cutover. Each stage names its exit and rollback conditions. A single service owns writes for each migrated entity.
 - **Evidence.** Search for a requirement or decision with `/`. The **Evidence** view explains the trade-offs and distinguishes modeled outcomes from proposed targets.
 
-## Run locally
-
-Download this repository and open the root **index.html** directly for the offline demo. To serve it locally or edit the source, run from the repository directory:
-
-```sh
-python3 inline.py
-python3 -m http.server 8765 --bind 127.0.0.1
-```
-
-Open **http://127.0.0.1:8765/**. Add **?selftest=1** for browser assertion results. **Ctrl+C** stops the server. Press **?** inside the demo for presentation controls, **T** to change themes and **Shift+R** to reset.
+Press **?** inside the demo for keyboard shortcuts, **T** to change themes and **Shift+R** to reset.
 
 ## Files worth opening
 
